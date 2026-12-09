@@ -82,6 +82,8 @@ pins:
     io_type: analog
   - name: HPF_inp
     io_type: analog
+  - name: HPF_inn
+    io_type: analog
   - name: Vb1
     io_type: analog
   - name: Vb2
