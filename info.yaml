@@ -75,6 +75,7 @@ pins:
   - name: VDD
     io_type: power
   - name: Vcm
+    io_type: analog
   - name: HPF_outp
     io_type: analog
   - name: HPF_outn
