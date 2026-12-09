@@ -68,6 +68,8 @@ project:
 pins: 
   - name: GND
     io_type: ground
+  - name: I_in
+    io_type: analog
   - name: Ibias
     io_type: analog
   - name: Comparator_out
