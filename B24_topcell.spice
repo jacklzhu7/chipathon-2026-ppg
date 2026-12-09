@@ -1,21 +1,7 @@
 ** sch_path: /foss/designs/chipathon-2026-ppg/B24_topcell.sch
-**.subckt B24_topcell VDD Comparator_out GND I_in Vcm Vb1 Vb2 Vb3 Vb4 HPF_outp HPF_outn HPF_inp LPF_outn LPF_outp LPF_inp LPF_inn
-*.ipin VDD
-*.opin Comparator_out
-*.ipin GND
-*.ipin I_in
-*.ipin Vcm
-*.ipin Vb1
-*.ipin Vb2
-*.ipin Vb3
-*.ipin Vb4
-*.opin HPF_outp
-*.opin HPF_outn
-*.opin HPF_inp
-*.opin LPF_outn
-*.opin LPF_outp
-*.opin LPF_inp
-*.opin LPF_inn
+.subckt B24_topcell VDD Comparator_out GND I_in Vcm Vb1 Vb2 Vb3 Vb4 HPF_outp HPF_outn HPF_inp LPF_outn LPF_outp LPF_inp LPF_inn
+*.PININFO VDD:I Comparator_out:O GND:I I_in:I Vcm:I Vb1:I Vb2:I Vb3:I Vb4:I HPF_outp:O HPF_outn:O HPF_inp:O LPF_outn:O LPF_outp:O
+*+ LPF_inp:O LPF_inn:O
 X8 HPF_inp Vcm HPF_outp HPF_outn VDD Vb1 Vb2 Vb3 Vb4 Ib1 GND Vcm hpf
 x9 VDD Comparator_out LPF_outn Ib5u LPF_outp GND coc_forsym
 X10 LPF_inp LPF_inn LPF_outp LPF_outn VDD Vb1 Vb2 Vb3 Vb4 Ib4 GND lpf
@@ -23,24 +9,13 @@ x4 Vb3 Vb2 Ib2 Vb1 Vb4 VDD HPF_outp net2 net1 HPF_outn GND fda2_forlayout
 x3 VDD Ib0 Vcm HPF_inp I_in GND tia_forlayout
 x1 Vb3 Vb2 Ib3 Vb1 Vb4 VDD net2 LPF_inp LPF_inn net1 GND fda2_forlayout
 X2 VDD GND Ib0 Ib1 Ib2 Ib3 Ib4 Ib5u bias
-**.ends
+.ends
 
 * expanding   symbol:  chipathon-2026-ppg/ps-filters/hpf.sym # of pins=12
 ** sym_path: /foss/designs/chipathon-2026-ppg/ps-filters/hpf.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/ps-filters/hpf.sch
 .subckt hpf in_p in_n out_p out_n VDD Vb1 Vb2 Vb3 Vb4 Ibias25u GND CM
-*.ipin in_p
-*.ipin in_n
-*.opin out_p
-*.opin out_n
-*.iopin CM
-*.iopin VDD
-*.iopin GND
-*.iopin Vb1
-*.iopin Vb2
-*.iopin Vb3
-*.iopin Vb4
-*.iopin Ibias25u
+*.PININFO in_p:I in_n:I out_p:O out_n:O CM:B VDD:B GND:B Vb1:B Vb2:B Vb3:B Vb4:B Ibias25u:B
 C1p ap in_p 1u
 R1p CM ap 750k
 C2p sp ap 1u
@@ -59,12 +34,7 @@ x1 VDD Vb2 out_p out_n Vb1 Ibias25u sn GND sp Vb3 Vb4 foldedcasc_cmfb_forlayout_
 ** sym_path: /foss/designs/chipathon-2026-ppg/comparator/schematic-design/coc_forsym.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/comparator/schematic-design/coc_forsym.sch
 .subckt coc_forsym VDD Vout Vinn Ibias5u Vinp GND
-*.opin Vout
-*.ipin Vinn
-*.ipin Vinp
-*.ipin VDD
-*.ipin GND
-*.ipin Ibias5u
+*.PININFO Vout:O Vinn:I Vinp:I VDD:I GND:I Ibias5u:I
 *  M1 -  pfet_03v3  IS MISSING !!!!
 *  M2 -  pfet_03v3  IS MISSING !!!!
 *  M3 -  pfet_03v3  IS MISSING !!!!
@@ -84,17 +54,7 @@ x1 VDD Vb2 out_p out_n Vb1 Ibias25u sn GND sp Vb3 Vb4 foldedcasc_cmfb_forlayout_
 ** sym_path: /foss/designs/chipathon-2026-ppg/ps-filters/lpf.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/ps-filters/lpf.sch
 .subckt lpf in_p in_n out_p out_n VDD Vb1 Vb2 Vb3 Vb4 Ibias25u GND
-*.ipin in_p
-*.ipin in_n
-*.opin out_p
-*.opin out_n
-*.iopin VDD
-*.iopin GND
-*.iopin Vb1
-*.iopin Vb2
-*.iopin Vb3
-*.iopin Vb4
-*.iopin Ibias25u
+*.PININFO in_p:I in_n:I out_p:O out_n:O VDD:B GND:B Vb1:B Vb2:B Vb3:B Vb4:B Ibias25u:B
 R1p ap in_p 97.9k
 R3p sp ap 48.9k
 R2p out_n ap 97.9k
@@ -113,17 +73,7 @@ x1 VDD Vb2 out_p out_n Vb1 Ibias25u sn GND sp Vb3 Vb4 foldedcasc_cmfb_forlayout_
 ** sym_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/fda2_forlayout.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/fda2_forlayout.sch
 .subckt fda2_forlayout Vb3 Vb2 Ibias25u Vb1 Vb4 VDD Vinn Voutp Voutn Vinp GND
-*.ipin Vinn
-*.opin Voutp
-*.opin Voutn
-*.ipin Vinp
-*.ipin Vb1
-*.ipin Vb2
-*.ipin Vb3
-*.ipin Vb4
-*.ipin VDD
-*.ipin Ibias25u
-*.ipin GND
+*.PININFO Vinn:I Voutp:O Voutn:O Vinp:I Vb1:I Vb2:I Vb3:I Vb4:I VDD:I Ibias25u:I GND:I
 XR5 Vinn net2 GND ppolyf_u_1k r_width=1e-6 r_length=5e-6
 XR3 net1 Vinp GND ppolyf_u_1k r_width=1e-6 r_length=5e-6
 XR1 net2 Voutp GND ppolyf_u_1k r_width=1e-6 r_length=185e-6
@@ -136,12 +86,7 @@ XR2 net1 Voutn GND ppolyf_u_1k r_width=1e-6 r_length=185e-6
 ** sym_path: /foss/designs/chipathon-2026-ppg/jz_tia/xschem/tia_forlayout.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/jz_tia/xschem/tia_forlayout.sch
 .subckt tia_forlayout VDD Ibias25u Vcm Vout Iin GND
-*.ipin Iin
-*.ipin Vcm
-*.ipin Ibias25u
-*.ipin VDD
-*.ipin GND
-*.opin Vout
+*.PININFO Iin:I Vcm:I Ibias25u:I VDD:I GND:I Vout:O
 *  x1 -  two_stage_miller_larger_forlayout  IS MISSING !!!!
 XC2 Iin Vout cap_mim_2f0fF c_width=9.47e-6 c_length=9.47e-6
 XR2 Iin Vout GND ppolyf_u_1k r_width=1e-6 r_length=100e-6
@@ -152,14 +97,7 @@ XR2 Iin Vout GND ppolyf_u_1k r_width=1e-6 r_length=100e-6
 ** sym_path: /foss/designs/chipathon-2026-ppg/ps-bias/bias.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/ps-bias/bias.sch
 .subckt bias VDD GND Ibias25u_0 Ibias25u_1 Ibias25u_2 Ibias25u_3 Ibias25u_4 Ibias5u
-*.opin Ibias25u_0
-*.opin Ibias25u_1
-*.opin Ibias25u_2
-*.opin Ibias25u_3
-*.opin Ibias25u_4
-*.opin Ibias5u
-*.iopin VDD
-*.iopin GND
+*.PININFO Ibias25u_0:O Ibias25u_1:O Ibias25u_2:O Ibias25u_3:O Ibias25u_4:O Ibias5u:O VDD:B GND:B
 XXR VDD VDD iref GND nfet_03v3 L=4.8u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
 XXM0 iref iref GND GND nfet_03v3 L=1u W=10u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
@@ -183,17 +121,7 @@ XXO6 Ibias5u iref GND GND nfet_03v3 L=1u W=2.10u nf=1 ad='int((nf+1)/2) * W/nf *
 ** sym_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/foldedcasc_cmfb_forlayout_new.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/foldedcasc_cmfb_forlayout_new.sch
 .subckt foldedcasc_cmfb_forlayout_new VDD Vb2 Voutp Voutn Vb1 Ibias25u Vinn GND Vinp Vb3 Vb4
-*.ipin VDD
-*.opin Voutp
-*.ipin Vinn
-*.ipin Ibias25u
-*.ipin GND
-*.ipin Vinp
-*.opin Voutn
-*.ipin Vb4
-*.ipin Vb1
-*.ipin Vb2
-*.ipin Vb3
+*.PININFO VDD:I Voutp:O Vinn:I Ibias25u:I GND:I Vinp:I Voutn:O Vb4:I Vb1:I Vb2:I Vb3:I
 XM5 net1 Vb3 GND GND nfet_03v3 L=0.56u W=26u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
 XM6 Voutn Vb2 net2 GND nfet_03v3 L=0.56u W=35u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
@@ -228,4 +156,3 @@ XM15 VDD VDD VDD VDD pfet_03v3 L=0.28u W=2.27u nf=1 ad='int((nf+1)/2) * W/nf * 0
 
 .GLOBAL VDD
 .GLOBAL GND
-.end
