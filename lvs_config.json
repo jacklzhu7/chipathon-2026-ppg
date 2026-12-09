@@ -21,7 +21,7 @@
 		""
 	],
 	"LVS_SPICE_FILES": [
-		""
+		"B24_topcell.spice"
 	],
 	"LVS_VERILOG_FILES": [
 		""
