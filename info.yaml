@@ -70,10 +70,6 @@ pins:
     io_type: ground
   - name: I_in
     io_type: analog
-  - name: Comparator_out
-    io_type: analog
-  - name: VDD
-    io_type: power
   - name: Vcm
     io_type: analog
   - name: HPF_outp
@@ -100,3 +96,7 @@ pins:
     io_type: analog
   - name: LPF_inn
     io_type: analog
+  - name: Comparator_out
+    io_type: analog
+  - name: VDD
+    io_type: power
