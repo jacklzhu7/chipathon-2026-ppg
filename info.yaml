@@ -74,11 +74,15 @@ pins:
     io_type: analog
   - name: HPF_outp
     io_type: analog
+  - name: HPF_outp_OTA
+    io_type: analog
   - name: HPF_outn
+    io_type: analog
+  - name: HPF_outn_OTA
     io_type: analog
   - name: HPF_inp
     io_type: analog
-  - name: HPF_inn
+  - name: HPF_inp_OTA
     io_type: analog
   - name: Vb1
     io_type: analog
@@ -90,11 +94,19 @@ pins:
     io_type: analog
   - name: LPF_outp
     io_type: analog
+  - name: LPF_outp_OTA
+    io_type: analog
+  - name: LPF_outn
+    io_type: analog
   - name: LPF_outn
     io_type: analog
   - name: LPF_inp
     io_type: analog
+  - name: LPF_inp_OTA
+    io_type: analog
   - name: LPF_inn
+    io_type: analog
+  - name: LPF_inn_OTA
     io_type: analog
   - name: Comparator_out
     io_type: analog
