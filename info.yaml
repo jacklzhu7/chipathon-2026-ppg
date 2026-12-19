@@ -78,6 +78,8 @@ pins:
     io_type: analog
   - name: HPF_inp
     io_type: analog
+  - name: HPF_inn
+    io_type: analog
   - name: HPF_inp_OTA
     io_type: analog
   - name: HPF_inn_OTA
