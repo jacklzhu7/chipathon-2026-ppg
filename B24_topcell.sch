@@ -53,7 +53,7 @@ N -220 -120 -180 -120 {lab=#net2
 }
 N 230 -100 320 -100 {lab=LPF_inn_OTA
 }
-N 230 -80 320 -80 {lab=#net3
+N 230 -80 320 -80 {lab=LPF_inp_OTA
 }
 N -300 -120 -220 -120 {lab=#net2
 }
@@ -64,16 +64,16 @@ N -1120 -110 -1010 -110 {lab=HPF_outp
 N -1120 -50 -1010 -50 {lab=HPF_outn
 }
 N -1170 -110 -1120 -110 {lab=HPF_outp}
-N 640 -100 690 -100 {lab=LPF_outp_OTA}
-N 640 -60 690 -60 {lab=LPF_outn_OTA}
-N 690 -100 760 -100 {lab=LPF_outp_OTA}
-N 690 -60 760 -60 {lab=LPF_outn_OTA}
+N 640 -100 690 -100 {lab=LPF_outp}
+N 640 -60 690 -60 {lab=LPF_outn}
+N 690 -100 760 -100 {lab=LPF_outp}
+N 690 -60 760 -60 {lab=LPF_outn}
 N 1020 -190 1020 -130 {lab=VDD}
 N 1140 -80 1210 -80 {lab=Comparator_out}
 N 850 -100 910 -100 {lab=LPF_outn}
-N -1760 -100 -1680 -100 {lab=Vcm}
-N -1380 -90 -1290 -90 {lab=HPF_outp_OTA}
-N -1380 -60 -1300 -60 {lab=HPF_outn_OTA}
+N -1760 -100 -1680 -100 {lab=HPF_inn_OTA}
+N -1380 -90 -1290 -90 {lab=HPF_outp}
+N -1380 -60 -1300 -60 {lab=HPF_outn}
 N -1550 -220 -1550 -160 {lab=Vb1
 }
 N -1530 -200 -1530 -160 {lab=Vb2
@@ -84,7 +84,7 @@ N -1490 -180 -1490 -160 {lab=Vb4
 }
 N -1570 -200 -1570 -160 {lab=Ib1}
 N -1610 -200 -1570 -200 {lab=Ib1}
-N 320 -80 320 -60 {lab=#net3}
+N 320 -80 320 -60 {lab=LPF_inp_OTA}
 N 460 -230 460 -170 {lab=Vb1
 }
 N 480 -210 480 -170 {lab=Vb2
@@ -132,18 +132,28 @@ N -530 -100 -300 -100 {lab=#net2}
 N -300 -120 -300 -100 {lab=#net2}
 N -560 -60 -300 -60 {lab=#net1}
 N -560 -70 -560 -60 {lab=#net1}
-N 630 -100 640 -100 {lab=LPF_outp_OTA}
-N 630 -60 640 -60 {lab=LPF_outn_OTA}
-N 630 -70 630 -60 {lab=LPF_outn_OTA}
+N 630 -100 640 -100 {lab=LPF_outp}
+N 630 -60 640 -60 {lab=LPF_outn}
+N 630 -70 630 -60 {lab=LPF_outn}
 N 320 -100 330 -100 {lab=LPF_inn_OTA}
 N 330 -110 330 -100 {lab=LPF_inn_OTA}
-N 320 -60 320 -50 {lab=#net3}
-N 320 -50 330 -50 {lab=#net3}
+N 320 -60 320 -50 {lab=LPF_inp_OTA}
+N 320 -50 330 -50 {lab=LPF_inp_OTA}
 N 120 -110 140 -110 {lab=LPF_inp}
 N 120 -80 140 -80 {lab=LPF_inn}
 N 200 -100 230 -100 {lab=LPF_inn_OTA}
-N 200 -80 230 -80 {lab=#net3}
+N 200 -80 230 -80 {lab=LPF_inp_OTA}
 N 850 -60 910 -60 {lab=LPF_outp}
+N -1290 -90 -1170 -90 {lab=HPF_outp}
+N -1170 -110 -1170 -90 {lab=HPF_outp}
+N -1300 -60 -1120 -60 {lab=HPF_outn}
+N -1120 -60 -1120 -50 {lab=HPF_outn}
+N 760 -100 810 -100 {lab=LPF_outp}
+N 810 -100 810 -60 {lab=LPF_outp}
+N 810 -60 850 -60 {lab=LPF_outp}
+N 760 -80 760 -60 {lab=LPF_outn}
+N 760 -80 850 -80 {lab=LPF_outn}
+N 850 -100 850 -80 {lab=LPF_outn}
 C {lab_pin.sym} -860 -210 3 1 {name=p6 sig_type=std_logic lab=Vb2
 }
 C {lab_pin.sym} -880 -230 0 0 {name=p7 sig_type=std_logic lab=Vb1
@@ -230,13 +240,7 @@ C {ipin.sym} -1550 -220 0 0 {name=p4 lab=Vb1}
 C {ipin.sym} -1530 -250 0 0 {name=p36 lab=Vb2}
 C {ipin.sym} -1510 -280 0 0 {name=p37 lab=Vb3}
 C {ipin.sym} -1490 -300 0 0 {name=p38 lab=Vb4}
-C {opin.sym} -1290 -90 0 0 {name=p59 lab=HPF_outp_OTA}
-C {opin.sym} -1300 -60 0 0 {name=p30 lab=HPF_outn_OTA}
 C {opin.sym} -2000 -40 0 0 {name=p2 lab=HPF_inp}
-C {lab_pin.sym} -1760 -100 0 0 {name=p31 sig_type=std_logic lab=Vcm
-}
-C {opin.sym} 740 -60 1 0 {name=p21 lab=LPF_outn_OTA}
-C {opin.sym} 740 -100 3 0 {name=p22 lab=LPF_outp_OTA}
 C {opin.sym} 140 -110 3 0 {name=p33 lab=LPF_inp}
 C {opin.sym} 140 -80 1 0 {name=p34 lab=LPF_inn}
 C {chipathon-2026-ppg/jz_fda2/xschem/fda2_forlayout.sym} -1530 -70 0 0 {name=x5}
@@ -248,3 +252,4 @@ C {ipin.sym} 200 -80 3 0 {name=p35 lab=LPF_inp_OTA}
 C {ipin.sym} 200 -100 1 0 {name=p47 lab=LPF_inn_OTA}
 C {ipin.sym} 850 -100 1 0 {name=p52 lab=LPF_outn}
 C {ipin.sym} 850 -60 3 0 {name=p60 lab=LPF_outp}
+C {ipin.sym} -1760 -100 0 0 {name=p30 lab=HPF_inn_OTA}
