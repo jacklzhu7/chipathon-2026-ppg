@@ -1,71 +1,46 @@
 ** sch_path: /foss/designs/chipathon-2026-ppg/B24_topcell.sch
-.subckt B24_topcell VDD Comparator_out GND I_in Vcm Vb1 Vb2 Vb3 Vb4 HPF_outp HPF_outn HPF_inp LPF_outn LPF_outp LPF_inp LPF_inn
-*.PININFO VDD:I Comparator_out:O GND:I I_in:I Vcm:I Vb1:I Vb2:I Vb3:I Vb4:I HPF_outp:O HPF_outn:O HPF_inp:O LPF_outn:O LPF_outp:O
-*+ LPF_inp:O LPF_inn:O
-X8 HPF_inp Vcm HPF_outp HPF_outn VDD Vb1 Vb2 Vb3 Vb4 Ib1 GND Vcm hpf
+.subckt B24_topcell VDD Comparator_out GND I_in Vcm Vb1 Vb2 Vb3 Vb4 HPF_inp LPF_inp LPF_inn HPF_inp_OTA HPF_outp HPF_outn
++ LPF_inp_OTA LPF_inn_OTA LPF_outn LPF_outp HPF_inn_OTA
+*.PININFO VDD:I Comparator_out:O GND:I I_in:I Vcm:I Vb1:I Vb2:I Vb3:I Vb4:I HPF_inp:O LPF_inp:O LPF_inn:O HPF_inp_OTA:I HPF_outp:I
+*+ HPF_outn:I LPF_inp_OTA:I LPF_inn_OTA:I LPF_outn:I LPF_outp:I HPF_inn_OTA:I
 x9 VDD Comparator_out LPF_outn Ib5u LPF_outp GND coc_forsym
-X10 LPF_inp LPF_inn LPF_outp LPF_outn VDD Vb1 Vb2 Vb3 Vb4 Ib4 GND lpf
 x4 Vb3 Vb2 Ib2 Vb1 Vb4 VDD HPF_outp net2 net1 HPF_outn GND fda2_forlayout
 x3 VDD Ib0 Vcm HPF_inp I_in GND tia_forlayout
 x1 Vb3 Vb2 Ib3 Vb1 Vb4 VDD net2 LPF_inp LPF_inn net1 GND fda2_forlayout
 X2 VDD GND Ib0 Ib1 Ib2 Ib3 Ib4 Ib5u bias
+x5 Vb3 Vb2 Ib1 Vb1 Vb4 VDD HPF_inn_OTA HPF_outp HPF_outn HPF_inp_OTA GND fda2_forlayout
+x6 Vb3 Vb2 Ib4 Vb1 Vb4 VDD LPF_inn_OTA LPF_outp LPF_outn LPF_inp_OTA GND fda2_forlayout
 .ends
-
-* expanding   symbol:  chipathon-2026-ppg/ps-filters/hpf.sym # of pins=12
-** sym_path: /foss/designs/chipathon-2026-ppg/ps-filters/hpf.sym
-** sch_path: /foss/designs/chipathon-2026-ppg/ps-filters/hpf.sch
-.subckt hpf in_p in_n out_p out_n VDD Vb1 Vb2 Vb3 Vb4 Ibias25u GND CM
-*.PININFO in_p:I in_n:I out_p:O out_n:O CM:B VDD:B GND:B Vb1:B Vb2:B Vb3:B Vb4:B Ibias25u:B
-C1p ap in_p 1u
-R1p CM ap 750k
-C2p sp ap 1u
-C3p out_n ap 1u
-R2p out_n sp 3.38Meg
-C1n an in_n 1u
-R1n CM an 750k
-C2n sn an 1u
-C3n out_p an 1u
-R2n out_p sn 3.38Meg
-x1 VDD Vb2 out_p out_n Vb1 Ibias25u sn GND sp Vb3 Vb4 foldedcasc_cmfb_forlayout_new
-.ends
-
 
 * expanding   symbol:  chipathon-2026-ppg/comparator/schematic-design/coc_forsym.sym # of pins=6
 ** sym_path: /foss/designs/chipathon-2026-ppg/comparator/schematic-design/coc_forsym.sym
 ** sch_path: /foss/designs/chipathon-2026-ppg/comparator/schematic-design/coc_forsym.sch
 .subckt coc_forsym VDD Vout Vinn Ibias5u Vinp GND
 *.PININFO Vout:O Vinn:I Vinp:I VDD:I GND:I Ibias5u:I
-*  M1 -  pfet_03v3  IS MISSING !!!!
-*  M2 -  pfet_03v3  IS MISSING !!!!
-*  M3 -  pfet_03v3  IS MISSING !!!!
-*  M4 -  pfet_03v3  IS MISSING !!!!
-*  M5 -  pfet_03v3  IS MISSING !!!!
-*  M6 -  pfet_03v3  IS MISSING !!!!
-*  M7 -  nfet_03v3  IS MISSING !!!!
-*  M8 -  nfet_03v3  IS MISSING !!!!
-*  M9 -  nfet_03v3  IS MISSING !!!!
-*  M10 -  nfet_03v3  IS MISSING !!!!
-*  M11 -  nfet_03v3  IS MISSING !!!!
-*  M12 -  nfet_03v3  IS MISSING !!!!
-.ends
-
-
-* expanding   symbol:  chipathon-2026-ppg/ps-filters/lpf.sym # of pins=11
-** sym_path: /foss/designs/chipathon-2026-ppg/ps-filters/lpf.sym
-** sch_path: /foss/designs/chipathon-2026-ppg/ps-filters/lpf.sch
-.subckt lpf in_p in_n out_p out_n VDD Vb1 Vb2 Vb3 Vb4 Ibias25u GND
-*.PININFO in_p:I in_n:I out_p:O out_n:O VDD:B GND:B Vb1:B Vb2:B Vb3:B Vb4:B Ibias25u:B
-R1p ap in_p 97.9k
-R3p sp ap 48.9k
-R2p out_n ap 97.9k
-C1p GND ap 400n
-C2p out_n sp 100n
-R1n an in_n 97.9k
-R3n sn an 48.9k
-R2n out_p an 97.9k
-C1n GND an 400n
-C2n out_p sn 100n
-x1 VDD Vb2 out_p out_n Vb1 Ibias25u sn GND sp Vb3 Vb4 foldedcasc_cmfb_forlayout_new
+XM1 net2 net2 VDD VDD pfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 net3 net2 VDD VDD pfet_03v3 L=1.12u W=4.8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 net2 net3 VDD VDD pfet_03v3 L=1.12u W=4.8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM4 net3 net3 VDD VDD pfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM5 Vout net3 VDD VDD pfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM6 net1 net2 VDD VDD pfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM7 net1 net1 GND GND nfet_03v3 L=1.12u W=2.24u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM8 Ibias5u Ibias5u GND GND nfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM9 Vout net1 GND GND nfet_03v3 L=1.12u W=2.24u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM10 net4 Ibias5u GND GND nfet_03v3 L=1.12u W=4.48u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM11 net2 Vinn net4 GND nfet_03v3 L=1.12u W=17.92u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM12 net3 Vinp net4 GND nfet_03v3 L=1.12u W=17.92u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
 .ends
 
 
@@ -113,44 +88,6 @@ XXO4 Ibias25u_3 iref GND GND nfet_03v3 L=1u W=10u nf=5 ad='int((nf+1)/2) * W/nf 
 XXO5 Ibias25u_4 iref GND GND nfet_03v3 L=1u W=10u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
 XXO6 Ibias5u iref GND GND nfet_03v3 L=1u W=2.10u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-.ends
-
-
-* expanding   symbol:  chipathon-2026-ppg/jz_fda2/xschem/foldedcasc_cmfb_forlayout_new.sym # of pins=11
-** sym_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/foldedcasc_cmfb_forlayout_new.sym
-** sch_path: /foss/designs/chipathon-2026-ppg/jz_fda2/xschem/foldedcasc_cmfb_forlayout_new.sch
-.subckt foldedcasc_cmfb_forlayout_new VDD Vb2 Voutp Voutn Vb1 Ibias25u Vinn GND Vinp Vb3 Vb4
-*.PININFO VDD:I Voutp:O Vinn:I Ibias25u:I GND:I Vinp:I Voutn:O Vb4:I Vb1:I Vb2:I Vb3:I
-XM5 net1 Vb3 GND GND nfet_03v3 L=0.56u W=26u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM6 Voutn Vb2 net2 GND nfet_03v3 L=0.56u W=35u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM7 Voutp Vb2 net1 GND nfet_03v3 L=0.56u W=35u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM8 Voutn Vb1 net3 VDD pfet_03v3 L=0.56u W=24u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM9 Voutp Vb1 net4 VDD pfet_03v3 L=0.56u W=24u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM10 net3 Vb4 VDD VDD pfet_03v3 L=0.56u W=23u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM11 net4 Vb4 VDD VDD pfet_03v3 L=0.56u W=23u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM1 net1 Vinn net5 VDD pfet_03v3 L=0.28u W=3.45u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM2 net2 Vinp net5 VDD pfet_03v3 L=0.28u W=3.45u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM3 net5 Ibias25u net6 VDD pfet_03v3 L=0.28u W=4.9u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM12 Ibias25u Ibias25u VDD VDD pfet_03v3 L=0.28u W=2.27u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM13 net6 Voutp VDD VDD pfet_03v3 L=0.28u W=30u nf=3 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM14 net6 Voutn VDD VDD pfet_03v3 L=0.28u W=30u nf=3 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM4 net2 Vb3 GND GND nfet_03v3 L=0.56u W=26u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-XM15 VDD VDD VDD VDD pfet_03v3 L=0.28u W=2.27u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
 .ends
 
