@@ -70,39 +70,57 @@ pins:
     io_type: ground
   - name: I_in
     io_type: analog
+    secondary_esd: true
   - name: Comparator_out
     io_type: analog
+    secondary_esd: true
   - name: VDD
     io_type: power
   - name: Vcm
     io_type: analog
+    secondary_esd: true
   - name: HPF_outp
     io_type: analog
+    secondary_esd: true
   - name: HPF_outn
     io_type: analog
+    secondary_esd: true
   - name: HPF_inp
     io_type: analog
+    secondary_esd: true
   - name: HPF_inp_OTA
     io_type: analog
+    secondary_esd: true
   - name: HPF_inn_OTA
     io_type: analog
+    secondary_esd: true
   - name: Vb1
     io_type: analog
+    secondary_esd: true
   - name: Vb2
     io_type: analog
+    secondary_esd: true
   - name: Vb3
     io_type: analog
+    secondary_esd: true
   - name: Vb4
     io_type: analog
+    secondary_esd: true
   - name: LPF_outp
     io_type: analog
+    secondary_esd: true
   - name: LPF_outn
     io_type: analog
+    secondary_esd: true
   - name: LPF_inp
     io_type: analog
+    secondary_esd: true
   - name: LPF_inn
     io_type: analog
+    secondary_esd: true
   - name: LPF_inp_OTA
     io_type: analog
+    secondary_esd: true
   - name: LPF_inn_OTA
     io_type: analog
+    secondary_esd: true
