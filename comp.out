@@ -1,0 +1,956 @@
+
+Cell nfet_03v3 (0) disconnected node: drain
+Cell nfet_03v3 (0) disconnected node: gate
+Cell nfet_03v3 (0) disconnected node: source
+Cell nfet_03v3 (0) disconnected node: bulk
+Equate elements:  no current cell.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Cell pfet_03v3 (0) disconnected node: drain
+Cell pfet_03v3 (0) disconnected node: gate
+Cell pfet_03v3 (0) disconnected node: source
+Cell pfet_03v3 (0) disconnected node: bulk
+Equate elements:  no current cell.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Cell foldedcasc_cmfb_forlayout_new (0) disconnected node: \$15 VDD
+Subcircuit summary:
+Circuit 1: foldedcasc_cmfb_forlayout_new   |Circuit 2: foldedcasc_cmfb_forlayout_new   
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (11)                             |pfet_03v3 (11)                             
+nfet_03v3 (4)                              |nfet_03v3 (4)                              
+Number of devices: 15                      |Number of devices: 15                      
+Number of nets: 17                         |Number of nets: 17                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely with port errors.
+
+Subcircuit pins:
+Circuit 1: foldedcasc_cmfb_forlayout_new   |Circuit 2: foldedcasc_cmfb_forlayout_new   
+-------------------------------------------|-------------------------------------------
+GND                                        |GND                                        
+Vinn                                       |Vinn                                       
+Vinp                                       |Vinp                                       
+Vb3                                        |Vb3                                        
+Vb2                                        |Vb2                                        
+Vb1                                        |Vb1                                        
+Vb4                                        |Vb4                                        
+\$4                                        |(no pin, node is net1)                     
+\$3                                        |(no pin, node is net2)                     
+Voutn                                      |Voutn                                      
+Voutp                                      |Voutp                                      
+Ibias25u                                   |Ibias25u                                   
+(no pin, node is VDD)                      |VDD                                        
+\$15 VDD                                   |(no matching pin)                          
+---------------------------------------------------------------------------------------
+Cell pin lists for foldedcasc_cmfb_forlayout_new and foldedcasc_cmfb_forlayout_new altered to match.
+Device classes foldedcasc_cmfb_forlayout_new and foldedcasc_cmfb_forlayout_new are equivalent.
+
+Subcircuit summary:
+Circuit 1: two_stage_miller_larger_forlayo |Circuit 2: two_stage_miller_larger_forlayo 
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (3)                              |nfet_03v3 (3)                              
+pfet_03v3 (5)                              |pfet_03v3 (5)                              
+GND (1)                                    |(no matching element)                      
+(no matching element)                      |ppolyf_u_1k (1)                            
+(no matching element)                      |cap_mim_2f0fF (1)                          
+Number of devices: 9 **Mismatch**          |Number of devices: 10 **Mismatch**         
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: two_stage_miller_larger_forlayo |Circuit 2: two_stage_miller_larger_forlayo 
+
+---------------------------------------------------------------------------------------
+Net: \$6                                   |Net: Vout                                  
+  GND/(end_a|end_b) = 1                    |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  cap_mim_2f0fF/1 = 1                      
+                                           |                                           
+Net: GND                                   |Net: GND                                   
+  nfet_03v3/(drain|source) = 3             |  nfet_03v3/(1|3) = 3                      
+  nfet_03v3/bulk = 3                       |  nfet_03v3/4 = 3                          
+                                           |  ppolyf_u_1k/3 = 1                        
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: VDD                                   |Net: VDD                                   
+  pfet_03v3/(drain|source) = 3             |  pfet_03v3/(1|3) = 3                      
+  pfet_03v3/bulk = 5                       |  pfet_03v3/4 = 5                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: Ibias25u                              |Net: Ibias25u                              
+  pfet_03v3/gate = 3                       |  pfet_03v3/2 = 3                          
+  pfet_03v3/(drain|source) = 1             |  pfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: \$3                                   |Net: net2                                  
+  nfet_03v3/gate = 1                       |  nfet_03v3/(1|3) = 1                      
+  GND/(end_a|end_b) = 1                    |  pfet_03v3/(1|3) = 1                      
+  pfet_03v3/(drain|source) = 1             |  nfet_03v3/2 = 1                          
+  nfet_03v3/(drain|source) = 1             |  ppolyf_u_1k/(1|2) = 1                    
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: Vout                                  |Net: net4                                  
+  nfet_03v3/(drain|source) = 1             |  ppolyf_u_1k/(1|2) = 1                    
+  pfet_03v3/(drain|source) = 1             |  cap_mim_2f0fF/2 = 1                      
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: two_stage_miller_larger_forlayo |Circuit 2: two_stage_miller_larger_forlayo 
+
+---------------------------------------------------------------------------------------
+Instance: GND:$3                           |Instance: ppolyf_u_1k:R2                   
+  (end_a,end_b) = (4,1)                    |  (1,2) = (4,2)                            
+                                           |  3 = 7                                    
+                                           |                                           
+(no matching instance)                     |Instance: cap_mim_2f0fF:C2                 
+                                           |  1 = 3                                    
+                                           |  2 = 2                                    
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: pfet_03v3:$2                     |Instance: pfet_03v3:M6                     
+  (drain,source) = (8,2)                   |  (1,3) = (8,3)                            
+  gate = 4                                 |  2 = 4                                    
+  bulk = 8                                 |  4 = 8                                    
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: nfet_03v3:$1                     |Instance: nfet_03v3:M7                     
+  (drain,source) = (6,2)                   |  (1,3) = (7,3)                            
+  gate = 4                                 |  2 = 4                                    
+  bulk = 6                                 |  4 = 7                                    
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+  Flattening non-matched subcircuits two_stage_miller_larger_forlayout two_stage_miller_larger_forlayout
+
+Subcircuit summary:
+Circuit 1: io_secondary_5p0                |Circuit 2: io_secondary_5p0                
+-------------------------------------------|-------------------------------------------
+diode_nd2ps_06v0 (1)                       |diode_nd2ps_06v0 (4->1)                    
+diode_pd2nw_06v0 (1)                       |diode_pd2nw_06v0 (4->1)                    
+VDD (1)                                    |(no matching element)                      
+(no matching element)                      |ppolyf_u (1)                               
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: io_secondary_5p0                |Circuit 2: io_secondary_5p0                
+
+---------------------------------------------------------------------------------------
+Net: ASIG5V                                |Net: ASIG5V                                
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: VDD                                   |Net: VDD                                   
+  diode_pd2nw_06v0/cathode = 1             |  diode_pd2nw_06v0/cathode = 1             
+                                           |  ppolyf_u/3 = 1                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: to_gate                               |Net: to_gate                               
+  diode_nd2ps_06v0/cathode = 1             |  diode_nd2ps_06v0/cathode = 1             
+  diode_pd2nw_06v0/anode = 1               |  diode_pd2nw_06v0/anode = 1               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: io_secondary_5p0                |Circuit 2: io_secondary_5p0                
+
+---------------------------------------------------------------------------------------
+Instance: VDD:$9                           |Instance: ppolyf_u:R1                      
+  (end_a,end_b) = (3,1)                    |  (1,2) = (3,1)                            
+                                           |  3 = 2                                    
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+  Flattening non-matched subcircuits io_secondary_5p0 io_secondary_5p0
+
+Subcircuit summary:
+Circuit 1: fda2_forlayout_new              |Circuit 2: fda2_forlayout_new              
+-------------------------------------------|-------------------------------------------
+foldedcasc_cmfb_forlayout_new (1)          |foldedcasc_cmfb_forlayout_new (1)          
+SUB (4)                                    |(no matching element)                      
+(no matching element)                      |ppolyf_u_1k (4)                            
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 16 **Mismatch**            |Number of nets: 15 **Mismatch**            
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: fda2_forlayout_new              |Circuit 2: fda2_forlayout_new              
+
+---------------------------------------------------------------------------------------
+Net: Vinn_FDA                              |Net: Vinn_FDA                              
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+                                           |                                           
+Net: Vinp_FDA                              |Net: Vinp_FDA                              
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+                                           |                                           
+Net: VDD                                   |Net: VDD                                   
+  foldedcasc_cmfb_forlayout_new/Ibias25u = |  foldedcasc_cmfb_forlayout_new/VDD = 1    
+                                           |                                           
+Net: Vb2                                   |Net: Vb2                                   
+  foldedcasc_cmfb_forlayout_new/Vb2 = 1    |  foldedcasc_cmfb_forlayout_new/Vb2 = 1    
+                                           |                                           
+Net: Vb1                                   |Net: Vb1                                   
+  foldedcasc_cmfb_forlayout_new/Vb1 = 1    |  foldedcasc_cmfb_forlayout_new/Vb1 = 1    
+                                           |                                           
+Net: Ibias25u                              |Net: Ibias25u                              
+  foldedcasc_cmfb_forlayout_new/Vb4 = 1    |  foldedcasc_cmfb_forlayout_new/Ibias25u = 
+                                           |                                           
+Net: Vb3                                   |Net: Vb3                                   
+  foldedcasc_cmfb_forlayout_new/Vb3 = 1    |  foldedcasc_cmfb_forlayout_new/Vb3 = 1    
+                                           |                                           
+Net: Vb4                                   |Net: Vb4                                   
+  foldedcasc_cmfb_forlayout_new/GND = 1    |  foldedcasc_cmfb_forlayout_new/Vb4 = 1    
+                                           |                                           
+Net: SUB                                   |Net: dummy_14                              
+  foldedcasc_cmfb_forlayout_new/14 = 1     |  foldedcasc_cmfb_forlayout_new/proxy\$3 = 
+                                           |                                           
+Net: \$37                                  |Net: dummy_15                              
+  foldedcasc_cmfb_forlayout_new/\$4 = 1    |  foldedcasc_cmfb_forlayout_new/proxy\$4 = 
+                                           |                                           
+Net: \$36                                  |Net: GND                                   
+  foldedcasc_cmfb_forlayout_new/\$3 = 1    |  ppolyf_u_1k/3 = 4                        
+                                           |  foldedcasc_cmfb_forlayout_new/GND = 1    
+                                           |                                           
+Net: dummy_17                              |(no matching net)                          
+  foldedcasc_cmfb_forlayout_new/proxyVDD = |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: \$8                                   |Net: Vinp_OTA                              
+  foldedcasc_cmfb_forlayout_new/Vinp = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinp = 1   
+                                           |                                           
+Net: \$7                                   |Net: Vinn_OTA                              
+  foldedcasc_cmfb_forlayout_new/Vinn = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinn = 1   
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: Voutn                                 |Net: Voutn                                 
+  foldedcasc_cmfb_forlayout_new/Voutn = 1  |  foldedcasc_cmfb_forlayout_new/Voutn = 1  
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+                                           |                                           
+Net: Voutp                                 |Net: Voutp                                 
+  foldedcasc_cmfb_forlayout_new/Voutp = 1  |  foldedcasc_cmfb_forlayout_new/Voutp = 1  
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: fda2_forlayout_new              |Circuit 2: fda2_forlayout_new              
+
+---------------------------------------------------------------------------------------
+Instance: SUB:$1                           |Instance: ppolyf_u_1k:R5                   
+  (end_a,end_b) = (3,2)                    |  (1,2) = (3,1)                            
+                                           |  3 = 5                                    
+                                           |                                           
+Instance: SUB:$11                          |Instance: ppolyf_u_1k:R3                   
+  (end_a,end_b) = (3,2)                    |  (1,2) = (3,1)                            
+                                           |  3 = 5                                    
+                                           |                                           
+Instance: SUB:$21                          |Instance: ppolyf_u_1k:R1                   
+  (end_a,end_b) = (3,1)                    |  (1,2) = (3,2)                            
+                                           |  3 = 5                                    
+                                           |                                           
+Instance: SUB:$22                          |Instance: ppolyf_u_1k:R2                   
+  (end_a,end_b) = (3,1)                    |  (1,2) = (3,2)                            
+                                           |  3 = 5                                    
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: foldedcasc_cmfb_forlayout_new:$3 |Instance: foldedcasc_cmfb_forlayout_new:1  
+  Vb3 = 1                                  |  Vb3 = 1                                  
+  \$3 = 1                                  |  proxy\$3 = 1                             
+  \$4 = 1                                  |  proxy\$4 = 1                             
+  Vb2 = 1                                  |  Vb2 = 1                                  
+  Voutp = 2                                |  Voutp = 2                                
+  Vb1 = 1                                  |  Vb1 = 1                                  
+  Vinn = 3                                 |  Vinn = 3                                 
+  Vinp = 3                                 |  Vinp = 3                                 
+  Voutn = 2                                |  Voutn = 2                                
+  Ibias25u = 1                             |  Ibias25u = 1                             
+  Vb4 = 1                                  |  Vb4 = 1                                  
+  GND = 1                                  |  GND = 5                                  
+  proxyVDD = 1                             |  VDD = 1                                  
+  14 = 1                                   |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+  Flattening non-matched subcircuits fda2_forlayout_new fda2_forlayout_new
+
+Subcircuit summary:
+Circuit 1: bias                            |Circuit 2: bias                            
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (8)                              |nfet_03v3 (8)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bias                            |Circuit 2: bias                            
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+GND                                        |GND                                        
+IBIAS25U_0                                 |Ibias25u_0                                 
+IBIAS25U_1                                 |Ibias25u_1                                 
+IBIAS25U_2                                 |Ibias25u_2                                 
+IBIAS25U_3                                 |Ibias25u_3                                 
+IBIAS25U_4                                 |Ibias25u_4                                 
+IBIAS5U                                    |Ibias5u                                    
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bias and bias are equivalent.
+Flattening unmatched subcell coc_forsym in circuit B24_topcell (1)(1 instance)
+Flattening unmatched subcell tia_forlayout in circuit B24_topcell (1)(1 instance)
+
+Class B24_topcell (0):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: B24_topcell                     |Circuit 2: B24_topcell                     
+-------------------------------------------|-------------------------------------------
+diode_nd2ps_06v0 (18)                      |diode_nd2ps_06v0 (72->18)                  
+diode_pd2nw_06v0 (18)                      |diode_pd2nw_06v0 (72->18)                  
+VDD (18)                                   |(no matching element)                      
+foldedcasc_cmfb_forlayout_new (4)          |foldedcasc_cmfb_forlayout_new (4)          
+SUB (16)                                   |(no matching element)                      
+bias (1)                                   |bias (1)                                   
+nfet_03v3 (9)                              |nfet_03v3 (9)                              
+pfet_03v3 (10->9)                          |pfet_03v3 (11) **Mismatch**                
+GND (2)                                    |(no matching element)                      
+(no matching element)                      |ppolyf_u_1k (18)                           
+(no matching element)                      |cap_mim_2f0fF (2)                          
+(no matching element)                      |ppolyf_u (18)                              
+Number of devices: 95 **Mismatch**         |Number of devices: 99 **Mismatch**         
+Number of nets: 75 **Mismatch**            |Number of nets: 70 **Mismatch**            
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: B24_topcell                     |Circuit 2: B24_topcell                     
+
+---------------------------------------------------------------------------------------
+Net: I_in                                  |Net: I_in                                  
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Comparator_out                        |Net: Comparator_out                        
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: HPF_outp                              |Net: HPF_outp                              
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: HPF_outn                              |Net: HPF_outn                              
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: HPF_inp                               |Net: HPF_inp                               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_outp                              |Net: LPF_outp                              
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_outn                              |Net: LPF_outn                              
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_inp                               |Net: LPF_inp                               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_inn                               |Net: LPF_inn                               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Vcm                                   |Net: Vcm                                   
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: HPF_inp_OTA                           |Net: HPF_inp_OTA                           
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: HPF_inn_OTA                           |Net: HPF_inn_OTA                           
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_inp_OTA                           |Net: LPF_inp_OTA                           
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: LPF_inn_OTA                           |Net: LPF_inn_OTA                           
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Vb1                                   |Net: Vb1                                   
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Vb2                                   |Net: Vb2                                   
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Vb3                                   |Net: Vb3                                   
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: Vb4                                   |Net: Vb4                                   
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: \$I222                                |Net: fda2_forlayout_new:4/dummy_14         
+  pfet_03v3/(drain|source) = 1             |  foldedcasc_cmfb_forlayout_new/proxy\$3 = 
+                                           |                                           
+Net: \$I221                                |Net: fda2_forlayout_new:4/dummy_15         
+  pfet_03v3/(drain|source) = 1             |  foldedcasc_cmfb_forlayout_new/proxy\$4 = 
+                                           |                                           
+Net: \$I220                                |Net: fda2_forlayout_new:1/dummy_14         
+  pfet_03v3/gate = 1                       |  foldedcasc_cmfb_forlayout_new/proxy\$3 = 
+                                           |                                           
+Net: two_stage_miller_larger_forlayout:$26 |Net: fda2_forlayout_new:5/dummy_14         
+  GND/(end_a|end_b) = 1                    |  foldedcasc_cmfb_forlayout_new/proxy\$3 = 
+                                           |                                           
+Net: fda2_forlayout_new:$3/\$36            |Net: fda2_forlayout_new:6/dummy_14         
+  foldedcasc_cmfb_forlayout_new/\$3 = 1    |  foldedcasc_cmfb_forlayout_new/proxy\$3 = 
+                                           |                                           
+Net: fda2_forlayout_new:$6/\$36            |Net: fda2_forlayout_new:1/dummy_15         
+  foldedcasc_cmfb_forlayout_new/\$3 = 1    |  foldedcasc_cmfb_forlayout_new/proxy\$4 = 
+                                           |                                           
+Net: fda2_forlayout_new:$8/\$36            |Net: fda2_forlayout_new:5/dummy_15         
+  foldedcasc_cmfb_forlayout_new/\$3 = 1    |  foldedcasc_cmfb_forlayout_new/proxy\$4 = 
+                                           |                                           
+Net: fda2_forlayout_new:$3/\$37            |Net: fda2_forlayout_new:6/dummy_15         
+  foldedcasc_cmfb_forlayout_new/\$4 = 1    |  foldedcasc_cmfb_forlayout_new/proxy\$4 = 
+                                           |                                           
+Net: fda2_forlayout_new:$6/\$37            |Net: Comparator_out_int                    
+  foldedcasc_cmfb_forlayout_new/\$4 = 1    |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  diode_pd2nw_06v0/anode = 1               
+                                           |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: fda2_forlayout_new:$8/\$37            |Net: LPF_inp_int                           
+  foldedcasc_cmfb_forlayout_new/\$4 = 1    |  ppolyf_u_1k/(1|2) = 1                    
+                                           |  foldedcasc_cmfb_forlayout_new/Voutp = 1  
+                                           |  diode_pd2nw_06v0/anode = 1               
+                                           |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: fda2_forlayout_new:$3/dummy_17        |Net: LPF_inn_int                           
+  foldedcasc_cmfb_forlayout_new/proxyVDD = |  ppolyf_u_1k/(1|2) = 1                    
+                                           |  foldedcasc_cmfb_forlayout_new/Voutn = 1  
+                                           |  diode_pd2nw_06v0/anode = 1               
+                                           |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: fda2_forlayout_new:$6/dummy_17        |Net: Ib2                                   
+  foldedcasc_cmfb_forlayout_new/proxyVDD = |  foldedcasc_cmfb_forlayout_new/Ibias25u = 
+                                           |  bias/Ibias25u_2 = 1                      
+                                           |                                           
+Net: fda2_forlayout_new:$8/dummy_17        |Net: Ib3                                   
+  foldedcasc_cmfb_forlayout_new/proxyVDD = |  foldedcasc_cmfb_forlayout_new/Ibias25u = 
+                                           |  bias/Ibias25u_3 = 1                      
+                                           |                                           
+Net: fda2_forlayout_new:$7/\$36            |Net: Ib1                                   
+  foldedcasc_cmfb_forlayout_new/\$3 = 1    |  bias/Ibias25u_1 = 1                      
+                                           |  foldedcasc_cmfb_forlayout_new/Ibias25u = 
+                                           |                                           
+Net: fda2_forlayout_new:$7/\$37            |Net: Ib4                                   
+  foldedcasc_cmfb_forlayout_new/\$4 = 1    |  bias/Ibias25u_4 = 1                      
+                                           |  foldedcasc_cmfb_forlayout_new/Ibias25u = 
+                                           |                                           
+Net: fda2_forlayout_new:$7/dummy_17        |Net: tia_forlayout:3/two_stage_miller_larg 
+  foldedcasc_cmfb_forlayout_new/proxyVDD = |  ppolyf_u_1k/(1|2) = 1                    
+                                           |  cap_mim_2f0fF/2 = 1                      
+                                           |                                           
+Net: \$4                                   |Net: LPF_outn_int                          
+  diode_nd2ps_06v0/cathode = 1             |  nfet_03v3/2 = 1                          
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u_1k/(1|2) = 1                    
+  VDD/(end_a|end_b) = 1                    |  foldedcasc_cmfb_forlayout_new/Voutn = 1  
+  pfet_03v3/gate = 1                       |  diode_pd2nw_06v0/anode = 1               
+  GND/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$68                                  |Net: LPF_outp_int                          
+  foldedcasc_cmfb_forlayout_new/Voutp = 1  |  nfet_03v3/2 = 1                          
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  diode_nd2ps_06v0/cathode = 1             |  foldedcasc_cmfb_forlayout_new/Voutp = 1  
+  diode_pd2nw_06v0/anode = 1               |  diode_pd2nw_06v0/anode = 1               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$69                                  |Net: HPF_outp_int                          
+  foldedcasc_cmfb_forlayout_new/Voutn = 1  |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 1                    |  foldedcasc_cmfb_forlayout_new/Voutp = 1  
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$13                                  |Net: HPF_outn_int                          
+  diode_nd2ps_06v0/cathode = 1             |  ppolyf_u_1k/(1|2) = 2                    
+  diode_pd2nw_06v0/anode = 1               |  foldedcasc_cmfb_forlayout_new/Voutn = 1  
+  VDD/(end_a|end_b) = 1                    |  diode_pd2nw_06v0/anode = 1               
+  pfet_03v3/(drain|source) = 1             |  ppolyf_u/(1|2) = 1                       
+  nfet_03v3/(drain|source) = 1             |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$47                                  |Net: I_in_int                              
+  bias/IBIAS25U_3 = 1                      |  pfet_03v3/2 = 1                          
+  foldedcasc_cmfb_forlayout_new/Vb4 = 1    |  cap_mim_2f0fF/1 = 1                      
+                                           |  ppolyf_u_1k/(1|2) = 1                    
+                                           |  diode_pd2nw_06v0/anode = 1               
+                                           |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$55                                  |Net: coc_forsym:9/net2                     
+  bias/IBIAS25U_4 = 1                      |  pfet_03v3/(1|3) = 2                      
+  foldedcasc_cmfb_forlayout_new/Vb4 = 1    |  pfet_03v3/2 = 3                          
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: \$33                                  |Net: coc_forsym:9/net3                     
+  foldedcasc_cmfb_forlayout_new/Vb4 = 1    |  pfet_03v3/(1|3) = 2                      
+  bias/IBIAS25U_1 = 1                      |  pfet_03v3/2 = 3                          
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: VDD                                   |Net: VDD                                   
+  pfet_03v3/bulk = 9                       |  pfet_03v3/(1|3) = 9                      
+  foldedcasc_cmfb_forlayout_new/Ibias25u = |  pfet_03v3/4 = 11                         
+  pfet_03v3/(drain|source) = 7             |  foldedcasc_cmfb_forlayout_new/VDD = 4    
+  bias/VDD = 1                             |  bias/VDD = 1                             
+  diode_pd2nw_06v0/cathode = 18            |  diode_pd2nw_06v0/cathode = 18            
+  pfet_03v3/gate = 3                       |  ppolyf_u/3 = 18                          
+  nfet_03v3/(drain|source) = 2             |                                           
+                                           |                                           
+Net: GND                                   |Net: GND                                   
+  diode_nd2ps_06v0/anode = 18              |  diode_nd2ps_06v0/anode = 18              
+  foldedcasc_cmfb_forlayout_new/14 = 4     |  nfet_03v3/4 = 9                          
+  bias/GND = 1                             |  bias/GND = 1                             
+  nfet_03v3/(drain|source) = 7             |  foldedcasc_cmfb_forlayout_new/GND = 4    
+  nfet_03v3/bulk = 9                       |  ppolyf_u_1k/3 = 18                       
+                                           |  nfet_03v3/(1|3) = 7                      
+                                           |                                           
+Net: \$48                                  |Net: HPF_inp_int                           
+  bias/IBIAS25U_2 = 1                      |  pfet_03v3/(1|3) = 1                      
+  foldedcasc_cmfb_forlayout_new/Vb4 = 1    |  nfet_03v3/(1|3) = 1                      
+                                           |  cap_mim_2f0fF/1 = 1                      
+                                           |  cap_mim_2f0fF/2 = 1                      
+                                           |  ppolyf_u_1k/(1|2) = 1                    
+                                           |  diode_pd2nw_06v0/anode = 1               
+                                           |  ppolyf_u/(1|2) = 1                       
+                                           |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$50                                  |(no matching net)                          
+  foldedcasc_cmfb_forlayout_new/Voutp = 1  |                                           
+  SUB/(end_a|end_b) = 2                    |                                           
+  diode_nd2ps_06v0/cathode = 1             |                                           
+  diode_pd2nw_06v0/anode = 1               |                                           
+  VDD/(end_a|end_b) = 1                    |                                           
+                                           |                                           
+Net: \$40                                  |(no matching net)                          
+  foldedcasc_cmfb_forlayout_new/Voutn = 1  |                                           
+  SUB/(end_a|end_b) = 2                    |                                           
+  diode_nd2ps_06v0/cathode = 1             |                                           
+  diode_pd2nw_06v0/anode = 1               |                                           
+  VDD/(end_a|end_b) = 1                    |                                           
+                                           |                                           
+Net: \$84                                  |(no matching net)                          
+  foldedcasc_cmfb_forlayout_new/Voutp = 1  |                                           
+  SUB/(end_a|end_b) = 1                    |                                           
+  diode_nd2ps_06v0/cathode = 1             |                                           
+  diode_pd2nw_06v0/anode = 1               |                                           
+  VDD/(end_a|end_b) = 1                    |                                           
+  nfet_03v3/gate = 1                       |                                           
+                                           |                                           
+Net: \$85                                  |(no matching net)                          
+  foldedcasc_cmfb_forlayout_new/Voutn = 1  |                                           
+  SUB/(end_a|end_b) = 1                    |                                           
+  diode_nd2ps_06v0/cathode = 1             |                                           
+  diode_pd2nw_06v0/anode = 1               |                                           
+  VDD/(end_a|end_b) = 1                    |                                           
+  nfet_03v3/gate = 1                       |                                           
+                                           |                                           
+Net: \$25                                  |(no matching net)                          
+  diode_nd2ps_06v0/cathode = 1             |                                           
+  diode_pd2nw_06v0/anode = 1               |                                           
+  VDD/(end_a|end_b) = 1                    |                                           
+  nfet_03v3/(drain|source) = 1             |                                           
+  pfet_03v3/(drain|source) = 1             |                                           
+  GND/(end_a|end_b) = 1                    |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: fda2_forlayout_new:$8/\$8             |Net: fda2_forlayout_new:6/Vinp_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinp = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinp = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$3/\$8             |Net: fda2_forlayout_new:5/Vinp_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinp = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinp = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$8/\$7             |Net: fda2_forlayout_new:6/Vinn_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinn = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinn = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$3/\$7             |Net: fda2_forlayout_new:5/Vinn_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinn = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinn = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$7/\$8             |Net: fda2_forlayout_new:1/Vinp_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinp = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinp = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$7/\$7             |Net: fda2_forlayout_new:1/Vinn_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinn = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinn = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$6/\$8             |Net: fda2_forlayout_new:4/Vinp_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinp = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinp = 1   
+                                           |                                           
+Net: fda2_forlayout_new:$6/\$7             |Net: fda2_forlayout_new:4/Vinn_OTA         
+  foldedcasc_cmfb_forlayout_new/Vinn = 1   |  ppolyf_u_1k/(1|2) = 2                    
+  SUB/(end_a|end_b) = 2                    |  foldedcasc_cmfb_forlayout_new/Vinn = 1   
+                                           |                                           
+Net: \$53                                  |Net: net1                                  
+  SUB/(end_a|end_b) = 2                    |  ppolyf_u_1k/(1|2) = 2                    
+  foldedcasc_cmfb_forlayout_new/Voutn = 1  |  foldedcasc_cmfb_forlayout_new/Voutn = 1  
+                                           |                                           
+Net: \$64                                  |Net: net2                                  
+  SUB/(end_a|end_b) = 2                    |  ppolyf_u_1k/(1|2) = 2                    
+  foldedcasc_cmfb_forlayout_new/Voutp = 1  |  foldedcasc_cmfb_forlayout_new/Voutp = 1  
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: \$39                                  |Net: Vb4_int                               
+  foldedcasc_cmfb_forlayout_new/GND = 4    |  foldedcasc_cmfb_forlayout_new/Vb4 = 4    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$30                                  |Net: Vb1_int                               
+  foldedcasc_cmfb_forlayout_new/Vb1 = 4    |  foldedcasc_cmfb_forlayout_new/Vb1 = 4    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$27                                  |Net: Vb2_int                               
+  foldedcasc_cmfb_forlayout_new/Vb2 = 4    |  foldedcasc_cmfb_forlayout_new/Vb2 = 4    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$26                                  |Net: Vb3_int                               
+  foldedcasc_cmfb_forlayout_new/Vb3 = 4    |  foldedcasc_cmfb_forlayout_new/Vb3 = 4    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: two_stage_miller_larger_forlayout:$26 |Net: tia_forlayout:3/two_stage_miller_larg 
+  nfet_03v3/gate = 1                       |  nfet_03v3/(1|3) = 1                      
+  GND/(end_a|end_b) = 1                    |  pfet_03v3/(1|3) = 1                      
+  pfet_03v3/(drain|source) = 1             |  nfet_03v3/2 = 1                          
+  nfet_03v3/(drain|source) = 1             |  ppolyf_u_1k/(1|2) = 1                    
+                                           |                                           
+Net: \$23                                  |Net: LPF_inp_OTA_int                       
+  diode_nd2ps_06v0/cathode = 1             |  ppolyf_u_1k/(1|2) = 1                    
+  diode_pd2nw_06v0/anode = 1               |  diode_pd2nw_06v0/anode = 1               
+  VDD/(end_a|end_b) = 1                    |  ppolyf_u/(1|2) = 1                       
+  pfet_03v3/gate = 1                       |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$77                                  |Net: LPF_inn_OTA_int                       
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$76                                  |Net: HPF_inp_OTA_int                       
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$34                                  |Net: HPF_inn_OTA_int                       
+  SUB/(end_a|end_b) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+                                           |                                           
+Net: \$32                                  |Net: Vcm_int                               
+  SUB/(end_a|end_b) = 1                    |  pfet_03v3/2 = 1                          
+  diode_nd2ps_06v0/cathode = 1             |  diode_pd2nw_06v0/anode = 1               
+  diode_pd2nw_06v0/anode = 1               |  ppolyf_u/(1|2) = 1                       
+  VDD/(end_a|end_b) = 1                    |  diode_nd2ps_06v0/cathode = 1             
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: B24_topcell                     |Circuit 2: B24_topcell                     
+
+---------------------------------------------------------------------------------------
+Instance: io_secondary_5p0:$1/VDD:$9       |Instance: coc_forsym:9/pfet_03v3:M1        
+  (end_a,end_b) = (5,1)                    |  (1,3) = (61,6)                           
+                                           |  2 = 6                                    
+                                           |  4 = 61                                   
+                                           |                                           
+Instance: io_secondary_5p0:$9/VDD:$9       |Instance: coc_forsym:9/pfet_03v3:M2        
+  (end_a,end_b) = (5,1)                    |  (1,3) = (61,6)                           
+                                           |  2 = 6                                    
+                                           |  4 = 61                                   
+                                           |                                           
+Instance: io_secondary_5p0:$11/VDD:$9      |Instance: coc_forsym:9/pfet_03v3:M3        
+  (end_a,end_b) = (6,1)                    |  (1,3) = (61,6)                           
+                                           |  2 = 6                                    
+                                           |  4 = 61                                   
+                                           |                                           
+Instance: io_secondary_5p0:$12/VDD:$9      |Instance: coc_forsym:9/pfet_03v3:M4        
+  (end_a,end_b) = (6,1)                    |  (1,3) = (61,6)                           
+                                           |  2 = 6                                    
+                                           |  4 = 61                                   
+                                           |                                           
+Instance: io_secondary_5p0:$13/VDD:$9      |Instance: coc_forsym:9/pfet_03v3:M5        
+  (end_a,end_b) = (6,1)                    |  (1,3) = (61,5)                           
+                                           |  2 = 6                                    
+                                           |  4 = 61                                   
+                                           |                                           
+Instance: io_secondary_5p0:$20/VDD:$9      |Instance: fda2_forlayout_new:4/ppolyf_u_1k 
+  (end_a,end_b) = (6,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$21/VDD:$9      |Instance: fda2_forlayout_new:4/ppolyf_u_1k 
+  (end_a,end_b) = (6,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$22/VDD:$9      |Instance: fda2_forlayout_new:1/ppolyf_u_1k 
+  (end_a,end_b) = (5,1)                    |  (1,2) = (5,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$23/VDD:$9      |Instance: fda2_forlayout_new:1/ppolyf_u_1k 
+  (end_a,end_b) = (5,1)                    |  (1,2) = (5,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$10/VDD:$9      |Instance: fda2_forlayout_new:5/ppolyf_u_1k 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$14/VDD:$9      |Instance: fda2_forlayout_new:5/ppolyf_u_1k 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$16/VDD:$9      |Instance: fda2_forlayout_new:6/ppolyf_u_1k 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$24/VDD:$9      |Instance: fda2_forlayout_new:6/ppolyf_u_1k 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (6,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$25/VDD:$9      |Instance: fda2_forlayout_new:4/ppolyf_u_1k 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (3,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$15/VDD:$9      |Instance: fda2_forlayout_new:4/ppolyf_u_1k 
+  (end_a,end_b) = (7,1)                    |  (1,2) = (3,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$17/VDD:$9      |Instance: fda2_forlayout_new:1/ppolyf_u_1k 
+  (end_a,end_b) = (7,1)                    |  (1,2) = (3,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$18/VDD:$9      |Instance: fda2_forlayout_new:1/ppolyf_u_1k 
+  (end_a,end_b) = (7,1)                    |  (1,2) = (3,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: io_secondary_5p0:$19/VDD:$9      |Instance: tia_forlayout:3/two_stage_miller 
+  (end_a,end_b) = (7,1)                    |  (1,2) = (4,2)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$3/SUB:$1     |Instance: tia_forlayout:3/ppolyf_u_1k:R2   
+  (end_a,end_b) = (6,3)                    |  (1,2) = (8,6)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$3/SUB:$11    |Instance: fda2_forlayout_new:5/ppolyf_u_1k 
+  (end_a,end_b) = (6,3)                    |  (1,2) = (4,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$6/SUB:$1     |Instance: fda2_forlayout_new:5/ppolyf_u_1k 
+  (end_a,end_b) = (5,3)                    |  (1,2) = (4,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$6/SUB:$11    |Instance: fda2_forlayout_new:6/ppolyf_u_1k 
+  (end_a,end_b) = (5,3)                    |  (1,2) = (4,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$7/SUB:$21    |Instance: fda2_forlayout_new:6/ppolyf_u_1k 
+  (end_a,end_b) = (6,3)                    |  (1,2) = (4,3)                            
+                                           |  3 = 57                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$7/SUB:$22    |Instance: tia_forlayout:3/two_stage_miller 
+  (end_a,end_b) = (6,3)                    |  1 = 8                                    
+                                           |  2 = 2                                    
+                                           |                                           
+Instance: fda2_forlayout_new:$8/SUB:$1     |Instance: tia_forlayout:3/cap_mim_2f0fF:C2 
+  (end_a,end_b) = (6,3)                    |  1 = 6                                    
+                                           |  2 = 8                                    
+                                           |                                           
+Instance: fda2_forlayout_new:$8/SUB:$11    |Instance: io_secondary_5p0:xesd_I_in/ppoly 
+  (end_a,end_b) = (6,3)                    |  (1,2) = (6,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$3/SUB:$21    |Instance: io_secondary_5p0:xesd_Comparator 
+  (end_a,end_b) = (4,3)                    |  (1,2) = (5,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$3/SUB:$22    |Instance: io_secondary_5p0:xesd_HPF_outp/p 
+  (end_a,end_b) = (4,3)                    |  (1,2) = (6,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$8/SUB:$21    |Instance: io_secondary_5p0:xesd_HPF_outn/p 
+  (end_a,end_b) = (4,3)                    |  (1,2) = (6,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$8/SUB:$22    |Instance: io_secondary_5p0:xesd_HPF_inp/pp 
+  (end_a,end_b) = (4,3)                    |  (1,2) = (8,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$6/SUB:$21    |Instance: io_secondary_5p0:xesd_LPF_outp/p 
+  (end_a,end_b) = (3,3)                    |  (1,2) = (6,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$6/SUB:$22    |Instance: io_secondary_5p0:xesd_LPF_outn/p 
+  (end_a,end_b) = (3,3)                    |  (1,2) = (6,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$7/SUB:$1     |Instance: io_secondary_5p0:xesd_LPF_inp/pp 
+  (end_a,end_b) = (3,3)                    |  (1,2) = (5,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: fda2_forlayout_new:$7/SUB:$11    |Instance: io_secondary_5p0:xesd_LPF_inn/pp 
+  (end_a,end_b) = (3,3)                    |  (1,2) = (5,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: pfet_03v3:$12                    |Instance: io_secondary_5p0:xesd_Vcm/ppolyf 
+  (drain,source) = (44,5)                  |  (1,2) = (4,1)                            
+  gate = 44                                |  3 = 61                                   
+  bulk = 44                                |                                           
+                                           |                                           
+Instance: pfet_03v3:$13                    |Instance: io_secondary_5p0:xesd_HPF_inp_OT 
+  (drain,source) = (44,44)                 |  (1,2) = (4,1)                            
+  gate = 44                                |  3 = 61                                   
+  bulk = 44                                |                                           
+                                           |                                           
+Instance: pfet_03v3:$15                    |Instance: io_secondary_5p0:xesd_HPF_inn_OT 
+  (drain,source) = (1,1)                   |  (1,2) = (4,1)                            
+  gate = 1                                 |  3 = 61                                   
+  bulk = 44                                |                                           
+                                           |                                           
+Instance: two_stage_miller_larger_forlayou |Instance: io_secondary_5p0:xesd_LPF_inp_OT 
+  (end_a,end_b) = (4,1)                    |  (1,2) = (4,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+Instance: GND:$1                           |Instance: io_secondary_5p0:xesd_LPF_inn_OT 
+  (end_a,end_b) = (6,5)                    |  (1,2) = (4,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+(no matching instance)                     |Instance: io_secondary_5p0:xesd_Vb1/ppolyf 
+                                           |  (1,2) = (7,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+                                           |                                           
+(no matching instance)                     |Instance: io_secondary_5p0:xesd_Vb2/ppolyf 
+                                           |  (1,2) = (7,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+                                           |                                           
+(no matching instance)                     |Instance: io_secondary_5p0:xesd_Vb3/ppolyf 
+                                           |  (1,2) = (7,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+                                           |                                           
+(no matching instance)                     |Instance: io_secondary_5p0:xesd_Vb4/ppolyf 
+                                           |  (1,2) = (7,1)                            
+                                           |  3 = 61                                   
+                                           |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: fda2_forlayout_new:$8/foldedcasc |Instance: fda2_forlayout_new:6/foldedcasc_ 
+  Vb3 = 7                                  |  Vb3 = 7                                  
+  \$3 = 1                                  |  proxy\$3 = 1                             
+  \$4 = 1                                  |  proxy\$4 = 1                             
+  Vb2 = 7                                  |  Vb2 = 7                                  
+  Voutp = 6                                |  Voutp = 6                                
+  Vb1 = 7                                  |  Vb1 = 7                                  
+  Vinn = 3                                 |  Vinn = 3                                 
+  Vinp = 3                                 |  Vinp = 3                                 
+  Voutn = 6                                |  Voutn = 6                                
+  Ibias25u = 44                            |  Ibias25u = 2                             
+  Vb4 = 2                                  |  Vb4 = 7                                  
+  GND = 7                                  |  GND = 57                                 
+  proxyVDD = 1                             |  VDD = 61                                 
+  14 = 39                                  |                                           
+                                           |                                           
+Instance: fda2_forlayout_new:$6/foldedcasc |Instance: fda2_forlayout_new:5/foldedcasc_ 
+  Vb3 = 7                                  |  Vb3 = 7                                  
+  \$3 = 1                                  |  proxy\$3 = 1                             
+  \$4 = 1                                  |  proxy\$4 = 1                             
+  Vb2 = 7                                  |  Vb2 = 7                                  
+  Voutp = 5                                |  Voutp = 6                                
+  Vb1 = 7                                  |  Vb1 = 7                                  
+  Vinn = 3                                 |  Vinn = 3                                 
+  Vinp = 3                                 |  Vinp = 3                                 
+  Voutn = 5                                |  Voutn = 6                                
+  Ibias25u = 44                            |  Ibias25u = 2                             
+  Vb4 = 2                                  |  Vb4 = 7                                  
+  GND = 7                                  |  GND = 57                                 
+  proxyVDD = 1                             |  VDD = 61                                 
+  14 = 39                                  |                                           
+                                           |                                           
+Instance: fda2_forlayout_new:$3/foldedcasc |Instance: fda2_forlayout_new:1/foldedcasc_ 
+  Vb3 = 7                                  |  Vb3 = 7                                  
+  \$3 = 1                                  |  proxy\$3 = 1                             
+  \$4 = 1                                  |  proxy\$4 = 1                             
+  Vb2 = 7                                  |  Vb2 = 7                                  
+  Voutp = 6                                |  Voutp = 5                                
+  Vb1 = 7                                  |  Vb1 = 7                                  
+  Vinn = 3                                 |  Vinn = 3                                 
+  Vinp = 3                                 |  Vinp = 3                                 
+  Voutn = 6                                |  Voutn = 5                                
+  Ibias25u = 44                            |  Ibias25u = 2                             
+  Vb4 = 2                                  |  Vb4 = 7                                  
+  GND = 7                                  |  GND = 57                                 
+  proxyVDD = 1                             |  VDD = 61                                 
+  14 = 39                                  |                                           
+                                           |                                           
+Instance: fda2_forlayout_new:$7/foldedcasc |Instance: fda2_forlayout_new:4/foldedcasc_ 
+  Vb3 = 7                                  |  Vb3 = 7                                  
+  \$3 = 1                                  |  proxy\$3 = 1                             
+  \$4 = 1                                  |  proxy\$4 = 1                             
+  Vb2 = 7                                  |  Vb2 = 7                                  
+  Voutp = 3                                |  Voutp = 3                                
+  Vb1 = 7                                  |  Vb1 = 7                                  
+  Vinn = 3                                 |  Vinn = 3                                 
+  Vinp = 3                                 |  Vinp = 3                                 
+  Voutn = 3                                |  Voutn = 3                                
+  Ibias25u = 44                            |  Ibias25u = 2                             
+  Vb4 = 2                                  |  Vb4 = 7                                  
+  GND = 7                                  |  GND = 57                                 
+  proxyVDD = 1                             |  VDD = 61                                 
+  14 = 39                                  |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: B24_topcell                     |Circuit 2: B24_topcell                     
+-------------------------------------------|-------------------------------------------
+I_in                                       |I_in                                       
+Comparator_out                             |Comparator_out                             
+HPF_outp                                   |HPF_outp                                   
+HPF_outn                                   |HPF_outn                                   
+HPF_inp                                    |HPF_inp                                    
+LPF_outp                                   |LPF_outp                                   
+LPF_outn                                   |LPF_outn                                   
+LPF_inp                                    |LPF_inp                                    
+LPF_inn                                    |LPF_inn                                    
+Vcm                                        |Vcm                                        
+HPF_inp_OTA                                |HPF_inp_OTA                                
+HPF_inn_OTA                                |HPF_inn_OTA                                
+LPF_inp_OTA                                |LPF_inp_OTA                                
+LPF_inn_OTA                                |LPF_inn_OTA                                
+Vb1                                        |Vb1                                        
+Vb2                                        |Vb2                                        
+Vb3                                        |Vb3                                        
+Vb4                                        |Vb4                                        
+VDD                                        |(no pin, node is I_in_int)                 
+GND                                        |(no pin, node is coc_forsym:9/net2)        
+(no pin, node is \$25)                     |VDD                                        
+(no pin, node is \$25)                     |GND                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for B24_topcell and B24_topcell altered to match.
+Device classes B24_topcell and B24_topcell are equivalent.
+
+Final result: Top level cell failed pin matching.
